@@ -1,6 +1,6 @@
-const fullSite = 'https://vladstavriii-sudo.github.io/investra-core-site/';
-
-export function navigationHref(target: string) {
-  const local = target === 'reviews' || target === 'platform';
-  return local ? `#${target}` : `${fullSite}#${target}`;
-}
+export const navigation = [
+  { label: 'Overview', target: 'hero-title' },
+  { label: 'Platform', target: 'platform' },
+  { label: 'Features', target: 'portfolio-performance' },
+  { label: 'Pricing', target: undefined },
+] as const;

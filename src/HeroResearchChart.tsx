@@ -36,7 +36,7 @@ function sampleCurve(start: Point, segments: Segment[]) {
 }
 const chartData = {
   Day: {
-    value: '+ C$1.6k', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     markerX: 148, labelX: 141, labelY: 88,
     points: sampleCurve([0, 123], [
       [[43,123],[102,129],[111,81]],
@@ -47,7 +47,7 @@ const chartData = {
     ]),
   },
   Week: {
-    value: '+ C$7.6k', labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
     markerX: 124, labelX: 99, labelY: 86,
     points: sampleCurve([0, 115], [
       [[30,116],[71,115],[72,88]],
@@ -59,7 +59,7 @@ const chartData = {
     ]),
   },
   Month: {
-    value: '+ C$15.6k', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
     markerX: 203, labelX: 196, labelY: 96,
     points: sampleCurve([0, 83], [
       [[18,83],[51,105],[52,86]],
@@ -73,7 +73,7 @@ const chartData = {
     ]),
   },
   Year: {
-    value: '+ C$225.8k', labels: ['2022', '2023', '2024', '2025', '2026'],
+    labels: ['2022', '2023', '2024', '2025', '2026'],
     markerX: 283, labelX: 154, labelY: 84,
     points: sampleCurve([0, 151], [
       [[14,151],[29,149],[29,132]],
@@ -90,7 +90,7 @@ const chartData = {
       [[340,47],[337,16],[360,10]],
     ]),
   },
-} satisfies Record<Period, { value: string; labels: string[]; markerX: number; labelX: number; labelY: number; points: number[] }>;
+} satisfies Record<Period, { labels: string[]; markerX: number; labelX: number; labelY: number; points: number[] }>;
 
 type Frame = { points: number[]; markerX: number; labelX: number; labelY: number };
 function frameFor(period: Period): Frame { return { ...chartData[period] }; }
@@ -144,8 +144,9 @@ export function ResearchChart() {
     return () => controls.stop();
   },[period,progress,reduced]);
 
-  return <motion.div ref={element} className="research-card" style={depth} onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
+  return <motion.div ref={element} className="research-card" id="portfolio-performance" tabIndex={-1} aria-label="Portfolio Performance demo" style={depth} onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setFocused(false);}}>
     <motion.div className="layer-reveal" initial={reduced || window.scrollY > 1 ? false : {opacity:0,x:24,y:48,scale:.98,rotate:1.5}} animate={{opacity:1,x:0,y:0,scale:1,rotate:0}} transition={{delay:reduced?0:.3,duration:reduced?.2:1.25,ease:heroRevealEase}}>
+      <div className="portfolio-heading"><h2>Portfolio Performance</h2><span className="demo-badge">Demo</span></div>
       <div className="chart-tabs" role="tablist" aria-label="Illustrative chart period">
         {periods.map((item,index)=><button type="button" key={item} ref={el=>{tabRefs.current[index]=el;}} role="tab" id={`tab-${item}`} aria-controls="chart-panel" aria-selected={period===item} tabIndex={period===item?0:-1} onClick={()=>setPeriod(item)} onKeyDown={event=>{
           const next=event.key==='ArrowRight'?(index+1)%4:event.key==='ArrowLeft'?(index+3)%4:event.key==='Home'?0:event.key==='End'?3:-1;
@@ -154,15 +155,15 @@ export function ResearchChart() {
       </div>
       <div id="chart-panel" role="tabpanel" aria-labelledby={`tab-${period}`} className="chart-panel" tabIndex={0}>
         <svg className="research-plot" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse"><stop stopColor="#83acd9"/><stop offset=".5" stopColor="#d3e2f0"/><stop offset="1" stopColor="#fafbfb"/></linearGradient></defs>
+          <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse"><stop stopColor="#C9B38C" stopOpacity=".38"/><stop offset=".5" stopColor="#C9B38C" stopOpacity=".16"/><stop offset="1" stopColor="#C9B38C" stopOpacity="0"/></linearGradient></defs>
           <motion.path d={area} fill={`url(#${gradientId})`}/>
-          <motion.path d={line} fill="none" stroke="#2677d7" strokeWidth=".65" strokeLinejoin="round"/>
-          <motion.line x1={x} x2={x} y1={y} y2={height} stroke="#2677d7" strokeWidth=".6"/>
-          <motion.circle cx={x} cy={y} r="4.1" fill="#2671cb" stroke="#fff" strokeWidth="3.2"/>
+          <motion.path d={line} fill="none" stroke="#E8D8BA" strokeWidth="1.25" strokeLinejoin="round"/>
+          <motion.line x1={x} x2={x} y1={y} y2={height} stroke="#E8D8BA" strokeWidth=".6"/>
+          <motion.circle cx={x} cy={y} r="4.1" fill="#C9B38C" stroke="#19191C" strokeWidth="3.2"/>
         </svg>
-        <motion.div className="chart-value" style={{left:labelX,top:labelY}} aria-live={focused?'polite':'off'}><motion.span key={period} initial={{opacity:reduced?1:.3}} animate={{opacity:1}} transition={{duration:.35}}>{chartData[period].value}</motion.span></motion.div>
+        <motion.div className="chart-value" style={{left:labelX,top:labelY}} aria-live={focused?'polite':'off'}><motion.span key={period} initial={{opacity:reduced?1:.3}} animate={{opacity:1}} transition={{duration:.35}}>Demo index</motion.span></motion.div>
         <motion.div className="chart-labels" key={period} initial={{opacity:reduced?1:.3}} animate={{opacity:1}} transition={{duration:.35}}>{chartData[period].labels.map(label=><span key={label}>{label}</span>)}</motion.div>
-        <span className="sr-only">Illustrative data for the {period.toLowerCase()} view. Not live market data.</span>
+        <span className="sr-only">Demo data for the {period.toLowerCase()} view.</span>
       </div>
     </motion.div>
   </motion.div>;

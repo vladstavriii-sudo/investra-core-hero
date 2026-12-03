@@ -1,4 +1,4 @@
-import { navigationHref } from './navigation';
+import { navigation as navigationItems } from './navigation';
 import { MobileMenu } from './MobileMenu';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 'motion/react';
@@ -72,17 +72,16 @@ export function Header() {
     <motion.header ref={header} className={`site-header${menuOpen?" menu-expanded":""}`} data-node-id="127:104036"
       style={{x:'-50%'}} initial={reduced?false:{opacity:0,y:-18}}
       animate={{opacity:1,y:0,...(mobile?{height:menuOpen?"calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))":60,borderRadius:30}:{})}} transition={{duration:reduced?0:.85,ease:[.22,1,.36,1]}}>
-      <a className="brand" href="#hero-title" aria-label="Investra Core home" onClick={() => setMenuOpen(false)}>
-        <img src={`${import.meta.env.BASE_URL}assets/icons/brand-mark-32.svg`} alt="" /><span>Investra Core</span>
+      <a className="brand" href="#hero-title" aria-label="Bridge Trading home" onClick={() => setMenuOpen(false)}>
+        <span>Bridge Trading</span>
       </a>
       <nav ref={navigation} id="header-navigation" className={`header-navigation${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" onPointerLeave={() => setHovered(null)}>
         <motion.span className="nav-highlight" initial={{ opacity: 0 }} animate={highlight} aria-hidden="true" />
-        {['Reviews', 'Platform', 'Features', 'Calculator'].map(label => {
-          const target = label.toLowerCase();
-          return <a data-nav-key={target} className="nav-item" key={target} href={navigationHref(target)} onPointerEnter={() => setHovered(target)} onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setFocused(target); }} onBlur={() => setFocused(null)} onClick={() => {
+        {navigationItems.map(({label, target}) => {
+          return <a data-nav-key={label} className="nav-item" key={label} href={target ? `#${target}` : undefined} aria-disabled={!target || undefined} tabIndex={target ? undefined : 0} onPointerEnter={() => setHovered(label)} onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setFocused(label); }} onBlur={() => setFocused(null)} onClick={() => {
             setHovered(null); setFocused(null); setMenuOpen(false);
             // The destination remains focusable after the mobile menu closes.
-            requestAnimationFrame(() => document.getElementById(target)?.focus({ preventScroll: true }));
+            requestAnimationFrame(() => target && document.getElementById(target)?.focus({ preventScroll: true }));
           }}><span>{label}</span></a>;
         })}
       </nav>

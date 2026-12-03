@@ -11,8 +11,8 @@ import './responsive.css';
 import './performance.css';
 import './hero-chart.css';
 import './icons.css';
-import './testimonials.css';
 import './mobile.css';
+import './bridge-trading.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

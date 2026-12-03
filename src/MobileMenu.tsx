@@ -1,4 +1,4 @@
-import { navigationHref } from './navigation';
+import { navigation } from './navigation';
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { StartButton } from './StartButton';
@@ -22,7 +22,7 @@ export function MobileMenu({onClose}:{onClose:()=>void}){
   return()=>{document.body.style.overflow=bodyOverflow;document.documentElement.style.overflow=rootOverflow;document.removeEventListener('keydown',key);};
  },[onClose]);
  return <motion.div ref={panel} id="mobile-main-menu" className="header-menu-content" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.22,delay:reduced?0:.12}}>
-   <div className="mobile-menu-groups"><nav aria-label="Mobile navigation"><p>Navigation</p>{[['Platform','#platform'],['Features','#features'],['Reviews','#reviews'],['Calculator','#calculator']].map(([label,href])=><a href={navigationHref(href.slice(1))} key={href} onClick={onClose}><span>{label}</span><MenuArrow/></a>)}</nav><nav aria-label="Mobile company"><p>Company</p><a href={navigationHref("how-it-works")} onClick={onClose}><span>How It Works</span><MenuArrow/></a><span className="mobile-menu-policy">Terms And Condition</span><span className="mobile-menu-policy">Privacy Policy</span></nav></div>
-   <div className="mobile-menu-bottom"><StartButton/><p>© 2026 Investra Core. All rights reserved.</p></div>
+   <div className="mobile-menu-groups"><nav aria-label="Mobile navigation"><p>Navigation</p>{navigation.map(({label,target}) => <a href={target ? `#${target}` : undefined} aria-disabled={!target || undefined} key={label} onClick={target ? onClose : undefined}><span>{label}</span><MenuArrow/></a>)}</nav></div>
+   <div className="mobile-menu-bottom"><StartButton/><p>© 2026 Bridge Trading. All rights reserved.</p></div>
  </motion.div>;
 }

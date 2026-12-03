@@ -1,4 +1,4 @@
-# Investra Core Hero
+# Bridge Trading Hero
 
 ```sh
 npm ci
