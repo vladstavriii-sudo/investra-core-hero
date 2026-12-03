@@ -1,0 +1,42 @@
+/* Keep the reveal and ongoing parallax on separate transform layers. */
+.layer-reveal { position: relative; width: 100%; height: 100%; border-radius: inherit; }
+.showcase { perspective: 1400px; }
+.testimonial, .research-card { overflow: visible; background: transparent; box-shadow: none; }
+.testimonial>.layer-reveal, .research-card>.layer-reveal { overflow: hidden; background: #fff; box-shadow: var(--card-shadow); }
+.research-card { padding: 0; }
+.research-card>.layer-reveal { padding: 8px; }
+
+/* A clipped slot lets the blue strip emerge from behind the header. */
+.spots-reveal { position: absolute; z-index: 1; top: 108px; left: 50%; width: 726px; height: 58px; transform: translateX(-50%); overflow: hidden; border-radius: 0 0 20px 20px; }
+.spots-reveal .spots-bar { position: relative; top: auto; left: auto; width: 100%; height: 100%; transform: none; padding: 0 10px 12px 16px; }
+.hero { padding-top: 246px; height: 1320px; }
+.hero-copy>p { margin-top: 22px; }
+.headline-line { display: block; }
+.hero-actions { margin-top: 38px; }
+.showcase-space { margin-top: 76px; }
+
+.header-navigation { gap: 8px; }
+.header-navigation .nav-item { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 28px; }
+.header-navigation a { transition: color .22s ease; }
+.header-navigation a:hover, .header-navigation a:focus-visible, .header-navigation a[aria-current] { color: var(--blue); text-decoration: none; }
+.nav-highlight { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #eaf2fd; box-shadow: inset 0 0 0 1px #2671cb0a; pointer-events: none; }
+
+@media (min-width: 768px) and (max-width: 1600px) {
+  .hero { padding-top: 240px; height: 1240px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .hero { padding-top: 216px; height: 1160px; }
+  .spots-reveal { top: 92px; width: min(726px, calc(100% - 80px)); height: 50px; }
+  .header-navigation { gap: 0; }
+  .header-navigation .nav-item { padding: 12px 10px; }
+}
+@media (max-width: 767px) {
+  .hero { padding-top: 176px; height: auto; }
+  .spots-reveal { top: 70px; width: calc(100% - 40px); height: 52px; border-radius: 0 0 14px 14px; }
+  .spots-reveal .spots-bar { padding: 0 8px 10px 12px; }
+  .hero-copy>p { margin-top: 22px; }
+  .hero-actions { margin-top: 30px; }
+  .showcase-space { margin-top: 58px; }
+  .header-navigation .nav-item { justify-content: flex-start; padding: 12px 16px; border-radius: 12px; }
+  .header-navigation a:hover { background: transparent; }
+}

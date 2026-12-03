@@ -1,0 +1,3 @@
+.testimonial-slide{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;background:#fff;overflow:hidden}
+.testimonial-card-art{display:block;width:100%;height:100%;max-width:none;object-fit:fill;border-radius:inherit}
+.testimonial:focus{outline:none}

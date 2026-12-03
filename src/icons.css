@@ -1,0 +1,24 @@
+.period-caret{width:12px;height:12px;vertical-align:middle;margin-left:2px}
+.expert-orb{position:relative;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #ffffff33;border-radius:50%;background:radial-gradient(circle at 25% 10%,#6ba8e95c,transparent 75%),#2671cb;box-shadow:inset 0 0 8px #ffffff1c}
+.automation-node>img{width:26px;height:26px}.node-identity>img{width:16px;height:16px}
+.security-shield>img,.native-payment>img,.footer-logo-tile img{transform:none}
+.quote-inner{opacity:.3}
+@media(min-width:768px){.hero-actions .expert-orb{transform:scale(.75);margin:-6px}}
+.pie-badge img{object-fit:contain}
+/* Original three sparkle paths; two seamless size-exchange passes. */
+.expert-orb>.expert-sparkles{width:24px;height:24px;overflow:visible;display:block;flex-shrink:0}
+.expert-star{transform-box:fill-box;transform-origin:center;transform:scale(1)}
+.cta-expert:is(:hover,:focus-visible) .expert-star{animation-duration:.6s;animation-iteration-count:2;animation-fill-mode:forwards;animation-timing-function:cubic-bezier(.37,0,.63,1)}
+.cta-expert:is(:hover,:focus-visible) .expert-star-0{animation-name:expert-original-large}
+.cta-expert:is(:hover,:focus-visible) .expert-star-1{animation-name:expert-original-medium}
+.cta-expert:is(:hover,:focus-visible) .expert-star-2{animation-name:expert-original-small}
+@keyframes expert-original-large{0%,100%{transform:scale(1)}33.333%{transform:scale(.6)}66.667%{transform:scale(.3)}}
+@keyframes expert-original-medium{0%,100%{transform:scale(1)}33.333%{transform:scale(.75)}66.667%{transform:scale(1.4)}}
+@keyframes expert-original-small{0%,100%{transform:scale(1)}33.333%{transform:scale(1.9)}66.667%{transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.cta-expert .expert-star{animation:none!important}}
+
+/* Match the expert orb to the growing desktop CTA, overriding laptop scaling. */
+@media(min-width:1601px){
+ .hero-actions .expert-orb{width:calc(var(--desktop-cta-size) - 12px);height:calc(var(--desktop-cta-size) - 12px);transform:none;margin:0}
+ .hero-actions .expert-orb>.expert-sparkles{width:calc(var(--desktop-cta-size)*.5 - 6px);height:calc(var(--desktop-cta-size)*.5 - 6px)}
+}
